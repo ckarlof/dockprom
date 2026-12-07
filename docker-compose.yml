@@ -177,6 +177,7 @@ services:
   nginx_exporter:
     image: nginx/nginx-prometheus-exporter:latest
     container_name: nginx_exporter
+    restart: unless-stopped
     command:
       - -nginx.scrape-uri
       - http://npm:8090/nginx_status
@@ -191,6 +192,7 @@ services:
   loki:
     image: grafana/loki
     container_name: loki
+    restart: unless-stopped
     expose:
       - 3100
     command: -config.file=/etc/loki/local-config.yaml
